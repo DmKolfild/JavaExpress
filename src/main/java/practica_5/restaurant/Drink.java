@@ -1,7 +1,7 @@
-package practica_5.restaraunt;
+package practica_5.restaurant;
 
 public class Drink extends Dish {
-    private int volume;
+    private final int volume;
 
     public Drink(int volume) {
         this.volume = volume;

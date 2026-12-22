@@ -11,7 +11,8 @@ public class EntertainmentPark {
     public void checkAttraction() {
         if (this.attraction instanceof MaintenancePerformable) {
             ((MaintenancePerformable) this.attraction).maintenancePerform();
-        } else if (this.attraction instanceof SecurityCheckable) {
+        }
+        if (this.attraction instanceof SecurityCheckable) {
             ((SecurityCheckable) this.attraction).securityCheck();
         }
         System.out.println("Лог: Проверка аттракциона произведена");

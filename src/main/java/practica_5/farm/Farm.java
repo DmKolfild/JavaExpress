@@ -9,12 +9,12 @@ public class Farm {
     }
 
     public void gainFarmProducts() {
-        this.farmAnimal.GainFarmProducts();
+        this.farmAnimal.gainFarmProducts();
         System.out.println("Лог: продукция с фермы получена");
     }
 
     public void takeCare() {
-        this.farmAnimal.Care();
+        this.farmAnimal.care();
         System.out.println("Лог: уход за животным произведен");
     }
 }

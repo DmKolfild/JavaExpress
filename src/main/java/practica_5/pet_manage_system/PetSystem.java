@@ -16,7 +16,8 @@ public class PetSystem {
     public void demonstrateBehavior() {
         if (this.pet instanceof Playable) {
             ((Playable) this.pet).play();
-        } else if (this.pet instanceof Walkable) {
+        }
+        if (this.pet instanceof Walkable) {
             ((Walkable) this.pet).walk();
         }
         System.out.println("Лог: Продемонстрировали поведение животного");

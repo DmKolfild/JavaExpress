@@ -1,7 +1,5 @@
 package practica_5.botanical_garden;
 
-import practica_5.farm.FarmAnimal;
-
 public class BotanicalGarden {
     private Plant plant;
 
@@ -11,8 +9,8 @@ public class BotanicalGarden {
     }
 
     public void takeCare() {
-        this.plant.GiveWater();
-        this.plant.GiveLight();
+        this.plant.giveWater();
+        this.plant.giveLight();
         System.out.println("Лог: растение получило уход");
     }
 }

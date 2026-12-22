@@ -25,8 +25,8 @@ public class Main {
     public static void main(String[] args) {
         Farm farm = new Farm();
 
-        Chiken chiken = new Chiken();
-        farm.addFarmAnimal(chiken);
+        Chicken chicken = new Chicken();
+        farm.addFarmAnimal(chicken);
         farm.takeCare();
         farm.gainFarmProducts();
 

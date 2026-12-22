@@ -1,7 +1,7 @@
-package practica_5.restaraunt;
+package practica_5.restaurant;
 
 public class HotDish extends Dish {
-    private int temperature;
+    private final int temperature;
 
     public HotDish(int temperature) {
         this.temperature = temperature;

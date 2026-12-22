@@ -30,8 +30,8 @@ public class Main {
         zoo.addNewAnimal(bird);
         zoo.demonstrateBehaviour();
 
-        Elphant elphant = new Elphant();
-        zoo.addNewAnimal(elphant);
+        Elephant elephant = new Elephant();
+        zoo.addNewAnimal(elephant);
         zoo.demonstrateBehaviour();
     }
 }

@@ -1,4 +1,4 @@
-package practica_5.restaraunt;
+package practica_5.restaurant;
 
 public class Menu {
     private Dish dish;

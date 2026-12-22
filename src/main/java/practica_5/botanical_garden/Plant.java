@@ -1,7 +1,7 @@
 package practica_5.botanical_garden;
 
 public abstract class Plant {
-    public abstract void GiveWater();
+    public abstract void giveWater();
 
-    public abstract void GiveLight();
+    public abstract void giveLight();
 }

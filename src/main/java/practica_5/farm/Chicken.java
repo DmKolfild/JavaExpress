@@ -1,13 +1,13 @@
 package practica_5.farm;
 
-public class Chiken extends FarmAnimal {
+public class Chicken extends FarmAnimal {
     @Override
-    public void GainFarmProducts() {
+    public void gainFarmProducts() {
         System.out.println("Курица снесла яйца");
     }
 
     @Override
-    public void Care() {
+    public void care() {
         System.out.println("Курица накормлена зерном");
     }
 }

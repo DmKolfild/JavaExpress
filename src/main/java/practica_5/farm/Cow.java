@@ -2,12 +2,12 @@ package practica_5.farm;
 
 public class Cow extends FarmAnimal {
     @Override
-    public void GainFarmProducts() {
+    public void gainFarmProducts() {
         System.out.println("Корова дала молоко");
     }
 
     @Override
-    public void Care() {
+    public void care() {
         System.out.println("Корова выпасена");
     }
 }

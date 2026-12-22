@@ -1,4 +1,4 @@
-package practica_5.restaraunt;
+package practica_5.restaurant;
 
 public class Main {
     /*
@@ -28,6 +28,6 @@ public class Main {
 
         HotDish hotDish = new HotDish(45);
         menu.addDish(hotDish);
-        hotDish.showCharacteristic();
+        menu.showDishDescription();
     }
 }

@@ -11,7 +11,8 @@ public class Aquarium {
     public void demonstrateBehaviour() {
         if (this.seaCreature instanceof Crawlable) {
             ((Crawlable) this.seaCreature).crawl();
-        } else if (this.seaCreature instanceof Swimmable) {
+        }
+        if (this.seaCreature instanceof Swimmable) {
             ((Swimmable) this.seaCreature).swim();
         }
         System.out.println("Лог: Продемонстрировали поведение морского существа");
