@@ -1,6 +1,7 @@
 package practica_7;
 
 import java.util.*;
+import java.util.concurrent.atomic.AtomicInteger;
 
 public class TasksSolver {
     public static void main(String[] args) {
@@ -15,9 +16,29 @@ public class TasksSolver {
 //        System.out.println("The sequence of parentheses is solvable: " + sequenceParenthesesResolve("]["));
 //        System.out.println("The sequence of parentheses is solvable: " + sequenceParenthesesResolve("]"));
 //
+//        System.out.println("The sequence of parentheses is solvable: " + sequenceParenthesesResolve("("));
+//        System.out.println("The sequence of parentheses is solvable: " + sequenceParenthesesResolve(")"));
+//        System.out.println("The sequence of parentheses is solvable: " + sequenceParenthesesResolve("((()))()"));
+//        System.out.println("The sequence of parentheses is solvable: " + sequenceParenthesesResolve("(())(()"));
+//
+//        System.out.println("The sequence of parentheses is solvable: " + sequenceParenthesesResolve("{"));
+//        System.out.println("The sequence of parentheses is solvable: " + sequenceParenthesesResolve("}"));
+//        System.out.println("The sequence of parentheses is solvable: " + sequenceParenthesesResolve("{{}}{}"));
+//        System.out.println("The sequence of parentheses is solvable: " + sequenceParenthesesResolve("{}}"));
+//
+//        System.out.println("The sequence of parentheses is solvable: " + sequenceParenthesesResolve("({[]})"));
+//        System.out.println("The sequence of parentheses is solvable: " + sequenceParenthesesResolve("{)"));
+//        System.out.println("The sequence of parentheses is solvable: " + sequenceParenthesesResolve("[]{(})"));
+//        System.out.println("The sequence of parentheses is solvable: " + sequenceParenthesesResolve("{}[]([]{})"));
+//
 //        uniqueWords("LKJ shf we o");
 //        uniqueWords("LKJ LKJ shf we shf");
 //        uniqueWords("a a a a");
+//        uniqueWords("");
+//        uniqueWords("      ");
+//        uniqueWords("dsf    sf      dfs");
+//        uniqueWords("        dsf sf dfs        ");
+//        uniqueWords("LKJ  lkj lKj LKJO");
     }
 
     /*
@@ -52,7 +73,7 @@ public class TasksSolver {
         queue.offer("Task 2");
         queue.offer("Task 3");
 
-        for (String element : queue) {
+        while (!queue.isEmpty()) {
             System.out.println("Task is processed: " + queue.poll());
         }
     }
@@ -80,25 +101,28 @@ public class TasksSolver {
     public static void countVisits() {
         Map<String, Integer> map = new HashMap<>();
 
-        map.put("Page 1", 0);
-        map.put("Page 2", 0);
-        map.put("Page 3", 0);
-
         Scanner scanner = new Scanner(System.in);
         // фиксируем количество посещений
         System.out.print("Enter Page name: ");
         var name = scanner.nextLine();
         while (!name.isEmpty()) {
-            if (map.containsKey(name)) {
-                map.put("Page 1", map.get(name) + 1);
+            if (!map.containsKey(name)) {
+                map.put(name, 1);
+            } else {
+                map.put(name, map.get(name) + 1);
             }
 
             System.out.print("Enter Page name: ");
             name = scanner.nextLine();
         }
 
-        System.out.println("Unique visits: " + map);
+        System.out.println("Unique page visits: " + map.size() + ", " + map);
+
+        AtomicInteger allVisits = new AtomicInteger();
+        map.forEach((_, value) -> allVisits.addAndGet(value));
+        System.out.println("All visits: " + allVisits);
     }
+
 
     /*
     7. Проверка корректности скобочной последовательности
@@ -108,11 +132,15 @@ public class TasksSolver {
     public static Boolean sequenceParenthesesResolve(String str) {
         Deque<Character> stack = new ArrayDeque<>();
 
-        for (char c: str.toCharArray()) {
-            if (c == '[') {
+        for (char c : str.toCharArray()) {
+            if (c == '[' || c == '{' || c == '(') {
                 stack.offerLast(c);
-            } else if (c == ']' && !stack.isEmpty()) {
-                stack.pollLast();
+            } else if (!stack.isEmpty()) {
+                if (c == ']' && stack.peekLast() == '['
+                        || c == ')' && stack.peekLast() == '('
+                        || c == '}' && stack.peekLast() == '{') {
+                    stack.pollLast();
+                }
             } else {
                 return false;
             }
@@ -127,7 +155,12 @@ public class TasksSolver {
     Получить все уникальные слова и их количество.
      */
     public static void uniqueWords(String str) {
-        var words = str.split(" ");
+        if (str.isBlank()) {
+            System.out.println("Text doesn't contain words");
+            return;
+        }
+        // Разбивка на уникальные слова без учета регистра
+        var words = str.strip().toLowerCase().split("\\s+");
 
         var uniqueWords = new HashSet<>(Arrays.asList(words));
 

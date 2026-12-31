@@ -56,10 +56,14 @@ public class ArrayDequeSolver {
         deque.offerLast(2);
         deque.offerLast(1);
         deque.offerLast(5);
-        deque.offerLast(3);
-        deque.offerLast(4);
 
-        System.out.println("First element: " + deque.pollFirst());
-        System.out.println("Last element: " + deque.pollLast());
+        deque.offerFirst(3);
+        deque.offerFirst(4);
+        deque.offerFirst(6);
+
+        System.out.println("First element is precessed: " + deque.pollFirst());
+        System.out.println("First element is precessed: " + deque.pollFirst());
+        System.out.println("Last element is precessed: " + deque.pollLast());
+        System.out.println("Last element is precessed: " + deque.pollLast());
     }
 }

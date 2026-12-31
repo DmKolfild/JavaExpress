@@ -64,9 +64,10 @@ public class LinkedHashMapSolver {
             System.out.print("Enter pageName: ");
             var pageName = scanner.next();
 
-            if (map.size() == 10) {
+            if (map.size() == 10 && !map.containsKey(id)) {
                 map.pollFirstEntry();
             }
+            // Добавляем новую запись. При совпадении ИД обновляем существующую
             map.put(id, pageName);
 
             System.out.print("Enter pageId: ");
